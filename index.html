@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Sensor Dashboard Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-microchip"></i>
+                <h1>Smart Sensor Dashboard</h1>
+            </div>
+            <p class="subtitle">Real-time visualization of IoT sensor data with AI analytics</p>
+            <div class="status-indicator">
+                <span class="status-dot active"></span>
+                <span class="status-text">Connected to 6 sensors</span>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Sensor Cards -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-thermometer-half"></i>
+                    <h3>Temperature</h3>
+                </div>
+                <div class="card-value">
+                    <span id="temp-value">23.5</span>°C
+                </div>
+                <div class="card-trend">
+                    <i class="fas fa-arrow-up trend-up"></i>
+                    <span>+0.3°C last hour</span>
+                </div>
+                <div class="card-chart">
+                    <canvas id="temp-chart" height="80"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-tint"></i>
+                    <h3>Humidity</h3>
+                </div>
+                <div class="card-value">
+                    <span id="humidity-value">65</span>%
+                </div>
+                <div class="card-trend">
+                    <i class="fas fa-arrow-down trend-down"></i>
+                    <span>-2% last hour</span>
+                </div>
+                <div class="card-chart">
+                    <canvas id="humidity-chart" height="80"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-weight-hanging"></i>
+                    <h3>Pressure</h3>
+                </div>
+                <div class="card-value">
+                    <span id="pressure-value">1013</span> hPa
+                </div>
+                <div class="card-trend">
+                    <i class="fas fa-minus trend-stable"></i>
+                    <span>Stable</span>
+                </div>
+                <div class="card-chart">
+                    <canvas id="pressure-chart" height="80"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-wind"></i>
+                    <h3>Air Quality</h3>
+                </div>
+                <div class="card-value">
+                    <span id="aqi-value">42</span> AQI
+                </div>
+                <div class="card-quality" id="aqi-quality">Good</div>
+                <div class="card-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 42%;"></div>
+                    </div>
+                    <div class="progress-labels">
+                        <span>0</span>
+                        <span>500</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Chart -->
+            <div class="card wide-card">
+                <div class="card-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>24-Hour Sensor Trends</h3>
+                    <div class="time-selector">
+                        <button class="time-btn active">24H</button>
+                        <button class="time-btn">7D</button>
+                        <button class="time-btn">1M</button>
+                    </div>
+                </div>
+                <div class="main-chart-container">
+                    <canvas id="main-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Controls Panel -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-sliders-h"></i>
+                    <h3>Controls</h3>
+                </div>
+                <div class="controls">
+                    <div class="control-item">
+                        <label for="sampling-rate">Sampling Rate</label>
+                        <div class="slider-container">
+                            <input type="range" id="sampling-rate" min="1" max="60" value="10">
+                            <span id="sampling-value">10 sec</span>
+                        </div>
+                    </div>
+                    <div class="control-item">
+                        <label for="data-source">Data Source</label>
+                        <select id="data-source">
+                            <option value="simulated">Simulated Data</option>
+                            <option value="api">API Endpoint</option>
+                            <option value="file">Local File</option>
+                        </select>
+                    </div>
+                    <div class="control-item">
+                        <label class="switch-label">
+                            <span>AI Anomaly Detection</span>
+                            <label class="switch">
+                                <input type="checkbox" id="anomaly-toggle" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </label>
+                    </div>
+                    <button class="btn-primary" id="refresh-btn">
+                        <i class="fas fa-sync-alt"></i> Refresh Data
+                    </button>
+                </div>
+            </div>
+
+            <!-- Status Panel -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-info-circle"></i>
+                    <h3>System Status</h3>
+                </div>
+                <div class="status-list">
+                    <div class="status-item">
+                        <i class="fas fa-circle status-online"></i>
+                        <span>Gateway Connection</span>
+                        <span class="status-badge">Online</span>
+                    </div>
+                    <div class="status-item">
+                        <i class="fas fa-circle status-online"></i>
+                        <span>Data Storage</span>
+                        <span class="status-badge">Normal</span>
+                    </div>
+                    <div class="status-item">
+                        <i class="fas fa-circle status-warning"></i>
+                        <span>Sensor #3 Battery</span>
+                        <span class="status-badge">Low (23%)</span>
+                    </div>
+                    <div class="status-item">
+                        <i class="fas fa-circle status-offline"></i>
+                        <span>Backup Service</span>
+                        <span class="status-badge">Offline</span>
+                    </div>
+                </div>
+                <div class="last-update">
+                    <i class="far fa-clock"></i>
+                    Last updated: <span id="update-time">Just now</span>
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>Smart Sensor Dashboard Demo • Created with OpenClaw • <span id="current-year">2026</span></p>
+            <div class="footer-links">
+                <a href="#"><i class="fab fa-github"></i> Source Code</a>
+                <a href="#"><i class="fas fa-book"></i> Documentation</a>
+                <a href="#"><i class="fas fa-chart-bar"></i> Analytics</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
